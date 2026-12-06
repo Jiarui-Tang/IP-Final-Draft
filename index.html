@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before Midnight: a story about education equity</title>
+<style>
+:root{--ice:#e4f4f7;--paper:#fbfeff;--ink:#16273b;--soft:#4a5d70;--glass:#1f8a9a;--pumpkin:#d9691c;--gold:#f2c14e;--night:#26335a;--line:#b9d6dc}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ice);color:var(--ink);font:1.08rem/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;overflow:hidden}
+h1,h2,h3,button,.ui,.t{font-family:"Avenir Next","Trebuchet MS",system-ui,sans-serif}
+.nina{--skin:#b27850;--hair:#2d1d12;--dress:#1f8a9a}
+.yoon{--skin:#edc9a6;--hair:#9a4a1b;--dress:#c2478b}
+.gm{--skin:#8a5a3b;--hair:#d9d9e6;--gown:#7a5ac8}
+.tch{--skin:#d9a77a;--hair:#4a4a55;--dress:#8a4f2a}
+.t{font-size:15px;font-weight:700;fill:#16273b}.t.w{fill:#fbfeff}
+.scene{position:fixed;inset:0 0 3.7rem 0;display:none;flex-direction:column}
+.scene.active{display:flex}
+.bg{flex:1 1 0;min-height:0;width:100%;display:block}
+.box{flex:0 0 auto;max-height:36vh;overflow:auto;background:var(--paper);border-top:2px solid var(--ink);padding:.8rem max(1.2rem,calc(50% - 23rem))}
+.box p{margin:0 0 .55em}.box p:last-child{margin:0}
+.who{font:700 .85rem/1 "Avenir Next",system-ui,sans-serif;color:var(--glass);margin:0 0 .4rem}
+.card{position:absolute;top:.8rem;right:.8rem;width:min(21rem,calc(100% - 1.6rem));background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:.8rem 1rem;font-size:.92rem;line-height:1.45}
+.card h3{margin:0 0 .3rem;font-size:.98rem}
+.cite{color:var(--soft);font-size:.82rem;margin-top:.4rem}
+.b{display:grid;grid-template-columns:6.6rem 1fr 2.6rem;align-items:center;gap:.5rem;margin:.3rem 0;font-family:"Avenir Next",system-ui,sans-serif;font-size:.85rem}
+.b i{display:block;height:14px;width:0;background:var(--glass);border-radius:3px;transition:width .9s ease}
+.b.hi i{background:var(--pumpkin)}
+.active .b i{width:calc(var(--v)*var(--k,1)*1%)}
+.pan{position:absolute;left:50%;top:.8rem;bottom:.8rem;transform:translateX(-50%);width:min(46rem,calc(100% - 1.6rem));overflow:auto;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:1rem 1.4rem}
+.pan p{font-size:1rem;line-height:1.5;margin:0 0 .6em}.pan h2{font-size:1.5rem;margin-bottom:.3em}.pan .chain{margin:.7rem 0 .3rem}
+h1{font-size:clamp(2.8rem,10vw,5rem);line-height:1;margin:0 0 .2em;letter-spacing:-.02em}
+h2{font-size:1.7rem;line-height:1.15;margin:0 0 .5em}
+.cover{position:absolute;left:8%;top:14%;width:min(34rem,84%);color:#fbfeff}
+.cover p{font-size:1.25rem;margin:0 0 1.2rem}
+button{font-size:1rem;font-weight:600;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:.5rem 1.1rem;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pumpkin);outline-offset:3px}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin:.7rem 0}
+.chain{display:flex;align-items:center;margin:1rem 0 .4rem}
+.node{flex:0 0 auto;width:2.6rem;height:2.6rem;border-radius:50%;border:3px solid var(--glass);display:grid;place-items:center;font:700 .85rem "Avenir Next",system-ui,sans-serif;background:var(--paper)}
+.node.on{background:var(--glass);color:#fff}.node.off{border-style:dashed;border-color:#9aa8b3;color:#9aa8b3}
+.link{flex:1 1 0;height:3px;background:var(--glass)}.link.off{background:repeating-linear-gradient(90deg,#9aa8b3 0 6px,transparent 6px 12px)}
+input[type=range]{width:100%;accent-color:var(--pumpkin)}
+#hookmsg{min-height:3em;margin:.3rem 0 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.three p{font-size:.95rem;line-height:1.4}
+@media(max-width:36rem){.three{grid-template-columns:1fr}.cover{top:8%}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:.8rem;padding:.6rem .8rem;background:var(--ice);border-top:2px solid var(--ink)}
+.prog{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog div{height:100%;width:0;background:var(--pumpkin);transition:width .3s}
+.srclink{color:var(--ink);font:600 .9rem "Avenir Next",system-ui,sans-serif}
+@media(max-width:900px){.card{position:static;width:auto;margin:.4rem .8rem 0;padding:.5rem .8rem;font-size:.8rem;line-height:1.35}.card h3{font-size:.88rem;margin-bottom:.15rem}.card p{margin:.25rem 0}.card .b{margin:.1rem 0}.card .b span{font-size:.78rem}.box{max-height:54vh;padding:.6rem 1rem}.box p{font-size:.9rem;line-height:1.45}.three p{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.box a{color:#1f6f7d;font-weight:600}
+#again:hover text{fill:#1f6f7d}#again:focus-visible{outline:3px solid var(--pumpkin);outline-offset:2px;border-radius:12px}
+.tch2{--skin:#c98f66;--hair:#2b2b30;--dress:#2e8b57}
+.s{font-size:12px;font-weight:500;fill:#4a5d70}
+.card.wide{width:min(25rem,calc(100% - 1.6rem))}
+.cmp{width:100%;border-collapse:collapse;font:600 .78rem/1.3 "Avenir Next","Trebuchet MS",system-ui,sans-serif}
+.cmp th{text-align:left;padding:.1rem .3rem .3rem;font-size:.82rem}
+.cmp td{padding:.25rem .3rem;vertical-align:top;border-top:1px solid var(--line)}
+.cmp td:first-child{color:var(--soft);width:5.4rem}.cmp td:last-child{color:#a2420a}
+.lg{display:flex;gap:.9rem;flex-wrap:wrap;font:600 .74rem/1 "Avenir Next",system-ui,sans-serif;margin:.1rem 0 .3rem}
+.lg i{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;margin-right:.3rem;vertical-align:-1px}
+.gbar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s ease}
+.active .gbar{transform:scaleY(1)}
+@media(max-width:900px){.card.wide{width:auto}.cmp{font-size:.72rem}}
+</style>
+</head>
+<body>
+
+<!-- reusable characters -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="girl" viewBox="0 0 60 130"><ellipse cx="30" cy="125" rx="18" ry="4" fill="#0003"/><rect x="22" y="92" width="6" height="30" fill="var(--skin)"/><rect x="32" y="92" width="6" height="30" fill="var(--skin)"/><path d="M30 40 22 100H52Z" fill="var(--dress)"/><path d="M30 40 8 100H52Z" fill="var(--dress)"/><circle cx="30" cy="26" r="14" fill="var(--skin)"/><path d="M16 26a14 14 0 0 1 28 0q-14-7-28 0z" fill="var(--hair)"/><circle cx="30" cy="9" r="6" fill="var(--hair)"/></symbol>
+<symbol id="godm" viewBox="0 0 90 160"><path d="M42 50 4 152H80Z" fill="var(--gown)"/><circle cx="42" cy="32" r="15" fill="var(--skin)"/><path d="M27 32a15 15 0 0 1 30 0q-15-8-30 0z" fill="var(--hair)"/><path d="M42 52 66 82" stroke="var(--skin)" stroke-width="6" stroke-linecap="round"/><path d="M66 82 84 28" stroke="#16273b" stroke-width="3"/><path d="m84 14 3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" fill="#f2c14e"/></symbol>
+</defs></svg>
+
+<main>
+<!-- 1 COVER -->
+<section class="scene active" aria-label="Cover">
+  <svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Night sky with a clock striking midnight over a town">
+    <rect width="800" height="450" fill="#26335a"/>
+    <g fill="#fbfeff"><circle cx="90" cy="60" r="2"/><circle cx="260" cy="30" r="2"/><circle cx="470" cy="70" r="2"/><circle cx="640" cy="40" r="2"/><circle cx="740" cy="120" r="2"/><circle cx="560" cy="150" r="2"/></g>
+    <circle cx="610" cy="200" r="110" fill="#fbfeff" stroke="#f2c14e" stroke-width="8"/>
+    <g stroke="#16273b" stroke-width="4"><path d="M610 105v22M610 273v22M515 200h22M683 200h22"/></g>
+    <path d="M610 200V118" stroke="#16273b" stroke-width="7" stroke-linecap="round"/><path d="M610 200V104" stroke="#1f8a9a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M0 450V360h70v-40h50v40h60v-70h60v70h90v-30h60v30h80v-50h70v50h260v90z" fill="#161f3c"/>
+  </svg>
+  <div class="cover"><h1>Before Midnight</h1><p>A story about who gets a team, a kit and a mentor, and what happens when the help arrives with no instructions.</p><button id="begin">Begin</button></div>
+</section>
+
+<!-- 2 HOOK -->
+<section class="scene" aria-label="Hook: who gets remembered">
+  <div class="pan">
+    <h2>Who gets remembered?</h2>
+    <p>Why would Mercedes-Benz sponsor esports tournaments? I heard someone say the this would get them more future customers. A young person watching a game might not afford a mercedes, but they will remember who was there when they had fun. In high school, it's the same theory.</p>
+    <p>I see the same loop as an officer of IEEE at UCI (A public university in California). Sponsor companies come to recruit and bring their alumni. Students become alumni at those companies and recruit the next class. Both sides win. Drag the slider to run it.</p>
+    <div class="chain" id="chain" aria-hidden="true"></div>
+    <label class="ui" for="age"><b id="agelabel"></b></label>
+    <input id="age" type="range" min="0" max="4" step="1" value="0">
+    <p id="hookmsg" aria-live="polite"></p>
+    <div class="row" role="group" aria-label="Choose a student">
+      <button id="kidA" aria-pressed="true">A student at a school with a robotics team</button>
+      <button id="kidB" aria-pressed="false">A student at a school with no team or kit</button>
+    </div>
+    <p class="cite">Illustrative loop, drawn from my own experience rather than from data.</p>
+    <p>The loop only runs for the students it can reach. So who does it miss? A donation is not enough. To earn the loop, a company has to sponsor the whole experience: the hardware, a course built around it, and support for the teacher.</p>
+  </div>
+</section>
+
+<!-- 3 THREE LEVELS -->
+<section class="scene" aria-label="Three levels of sponsorship">
+  <svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three rising steps: 1 material donation, 2 educational experience, 3 sustainable sponsorship. The loop can run at the top step.">
+    <rect y="390" width="800" height="60" fill="#cfe3e8"/>
+    <rect x="60" y="300" width="210" height="90" fill="#b9d6dc" stroke="#16273b" stroke-width="3"/>
+    <rect x="295" y="230" width="210" height="160" fill="#7fc3cf" stroke="#16273b" stroke-width="3"/>
+    <rect x="530" y="150" width="210" height="240" fill="#1f8a9a" stroke="#16273b" stroke-width="3"/>
+    <g class="t"><text x="76" y="330">1  Material donation</text><text class="s" x="76" y="352" style="fill:#16273b">Money and hardware</text></g>
+    <g class="t"><text x="311" y="262">2  Educational</text><text x="311" y="282">experience</text><text class="s" x="311" y="306" style="fill:#16273b">Hardware, curriculum</text><text class="s" x="311" y="324" style="fill:#16273b">and structured projects</text></g>
+    <g class="t w"><text x="546" y="182">3  Sustainable</text><text x="546" y="202">sponsorship</text><text class="s" x="546" y="226" style="fill:#fbfeff">Hardware, curriculum,</text><text class="s" x="546" y="244" style="fill:#fbfeff">mentorship, teacher</text><text class="s" x="546" y="262" style="fill:#fbfeff">training and continued</text><text class="s" x="546" y="280" style="fill:#fbfeff">support</text></g>
+    <path d="M635 120v22M625 132l10 10 10-10" fill="none" stroke="#d9691c" stroke-width="4" stroke-linecap="round"/>
+    <text class="t" x="545" y="104" style="font-size:14px">Where the loop can run</text>
+    <use href="#girl" class="nina" x="8" y="296" width="44" height="94"/>
+  </svg>
+  <div class="box"><p class="who"></p><p>Before the story, I just want to make sure we are on the same page. By <b>educational equity</b> I mean that students with the same interest should have access to adequate resources to reach similar outcomes. Equity is not equality, where everyone gets the same resources regardless of their needs. So simply donating money or hardware does not help everyone. This is why a socially responsible company like you should provide <b>sponsorship</b>. And there are three levels of sponsorship. To run the positive loop, top companies usually aim for the top level.</p>
+</section>
+
+<!-- 4 TWO SCHOOLS -->
+<section class="scene" aria-label="Two schools">
+  <svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMinYMid meet" style="background:linear-gradient(90deg,#e3cfa8 50%,#7f969f 50%) bottom/100% 25.6% no-repeat,linear-gradient(90deg,#f8efe0 50%,#9fb4bd 50%)" role="img" aria-label="Left: a bright workshop with sponsor banners, a robot and a 3D printer. Right: a plain classroom with a bare shelf, one box and a club poster with a question mark. Both girls want to build robots.">
+    <rect width="400" height="450" fill="#f8efe0"/><rect x="400" width="400" height="450" fill="#9fb4bd"/>
+    <rect y="335" width="400" height="115" fill="#e3cfa8"/><rect x="400" y="335" width="400" height="115" fill="#7f969f"/><rect x="397" width="6" height="450" fill="#16273b"/>
+    <g class="t w" style="font-size:10px"><rect x="40" y="70" width="70" height="95" fill="#1f8a9a"/><rect x="125" y="70" width="70" height="95" fill="#d9691c"/><rect x="210" y="70" width="70" height="95" fill="#7a5ac8"/><text x="48" y="122">SPONSOR</text><text x="133" y="122">SPONSOR</text><text x="218" y="122">SPONSOR</text></g>
+    <rect x="30" y="288" width="250" height="14" fill="#8a5a33"/><rect x="42" y="302" width="10" height="46" fill="#8a5a33"/><rect x="258" y="302" width="10" height="46" fill="#8a5a33"/>
+    <rect x="46" y="222" width="66" height="66" fill="none" stroke="#16273b" stroke-width="5"/><rect x="70" y="244" width="18" height="8" fill="#d9691c"/><rect x="58" y="274" width="42" height="8" fill="#9fe3ee"/>
+    <rect x="168" y="244" width="52" height="40" rx="6" fill="#1f8a9a"/><rect x="178" y="222" width="32" height="22" rx="4" fill="#f2c14e"/><path d="M194 222v-12" stroke="#16273b" stroke-width="3"/><circle cx="194" cy="208" r="4" fill="#d9691c"/><circle cx="178" cy="290" r="9" fill="#16273b"/><circle cx="212" cy="290" r="9" fill="#16273b"/>
+    <use href="#girl" class="yoon" x="300" y="175" width="74" height="160"/>
+    <rect x="450" y="190" width="140" height="8" fill="#6b5a45"/><path d="M462 198v18M578 198v18" stroke="#6b5a45" stroke-width="4"/><rect x="470" y="150" width="60" height="40" fill="#c79a5a"/><text class="t" x="490" y="180" style="font-size:24px">?</text>
+    <rect x="640" y="90" width="90" height="110" fill="#fbfeff" stroke="#16273b" stroke-width="3"/><text class="t" x="650" y="140" style="font-size:12px">Robotics</text><text class="t" x="650" y="158" style="font-size:12px">Club?</text>
+    <rect x="610" y="320" width="130" height="12" fill="#6b5a45"/><rect x="620" y="332" width="9" height="62" fill="#6b5a45"/><rect x="721" y="332" width="9" height="62" fill="#6b5a45"/>
+    <use href="#girl" class="nina" x="520" y="225" width="74" height="160"/>
+    <rect x="320" y="52" width="160" height="30" rx="15" fill="#f2c14e" stroke="#16273b" stroke-width="2"/><text class="t" x="400" y="72" text-anchor="middle" style="font-size:13px">Same interest in robots</text>
+    <text class="t" x="24" y="38">Yoon’s school</text><text class="t w" x="424" y="38">Nina’s school</text>
+  </svg>
+  <div class="card wide"><h3>Same interest, different support</h3>
+    <table class="cmp"><tr><th></th><th>Yoon</th><th>Nina</th></tr>
+      <tr><td>Equipment</td><td>Workshop, tools, spare parts</td><td>One box of loose parts</td></tr>
+      <tr><td>Funding</td><td>School budget plus sponsors</td><td>Whatever the school can spare</td></tr>
+      <tr><td>Mentors</td><td>Engineers who visit</td><td>None yet</td></tr>
+      <tr><td>Curriculum</td><td>A project sequence</td><td>Whatever she finds online</td></tr>
+      <tr><td>Teacher support</td><td>A coach and colleagues</td><td>Mostly alone</td></tr></table>
+    <div class="cite">Illustrative comparison (fiction), not data</div></div>
+  <div class="box"><p class="who"></p><p>In this version, Cinderella is Nina and her stepsister is Yoon. They are equally excited about robotics. Yoon’s school has a workshop, sponsors and mentors. Nina’s school has nothing but a question mark, just like the one in her heart, the uncertainty about her future. Part of it is money. A season of the FIRST Robotics Competition can cost $6,000 to $25,000, and at one Houston high school the principal said the team had at least $4,000 from the school. The article lists BP and ExxonMobil as the kind of industry support that helps teams in a nearby district(“Houston Robotics Team”). Apparently, robotics is not something you can do if you're smart enough. But it definitely shouldn't only belong to rich kids.</p></div>
+</section>
+
+<!-- 5 THE ACCESS GAP -->
+<section class="scene" aria-label="The educational access gap">
+  <svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Bar chart by household income. Interest in learning computer science: 59, 61 and 64 percent. Having taken a computer science class at school: 37, 45 and 53 percent.">
+    <text class="t" x="40" y="34" style="font-size:20px">Same interest. Different classes.</text>
+    <rect x="40" y="50" width="14" height="14" fill="#1f8a9a"/><text class="t" x="60" y="62" style="font-size:13px">Interested in learning CS</text>
+    <rect x="270" y="50" width="14" height="14" fill="#d9691c"/><text class="t" x="290" y="62" style="font-size:13px">Has taken a CS class at school</text>
+    <path d="M40 390H770" stroke="#16273b" stroke-width="3"/>
+    <rect class="gbar" x="108" y="130" width="76" height="260" fill="#1f8a9a"/><text class="t" x="146" y="122" text-anchor="middle" style="font-size:16px">59%</text>
+    <rect class="gbar" x="196" y="227" width="76" height="163" fill="#d9691c"/><text class="t" x="234" y="219" text-anchor="middle" style="font-size:16px">37%</text>
+    <rect class="gbar" x="318" y="122" width="76" height="268" fill="#1f8a9a"/><text class="t" x="356" y="114" text-anchor="middle" style="font-size:16px">61%</text>
+    <rect class="gbar" x="406" y="192" width="76" height="198" fill="#d9691c"/><text class="t" x="444" y="184" text-anchor="middle" style="font-size:16px">45%</text>
+    <rect class="gbar" x="528" y="108" width="76" height="282" fill="#1f8a9a"/><text class="t" x="566" y="100" text-anchor="middle" style="font-size:16px">64%</text>
+    <rect class="gbar" x="616" y="157" width="76" height="233" fill="#d9691c"/><text class="t" x="654" y="149" text-anchor="middle" style="font-size:16px">53%</text>
+    <g stroke="#4a5d70" stroke-width="2" stroke-dasharray="4 4" fill="none"><path d="M604 108H700M692 130H700M692 157H700M692 227H700"/></g>
+    <g stroke="#16273b" stroke-width="2" fill="none"><path d="M706 108V130M706 157V227"/></g>
+    <text class="t" x="712" y="124" style="font-size:12px">5 pts</text><text class="t" x="712" y="196" style="font-size:12px">16 pts</text>
+    <g class="t" text-anchor="middle" style="font-size:14px"><text x="192" y="414">Under $48,000</text><text x="400" y="414">$48,000–$89,999</text><text x="610" y="414">$90,000 and up</text></g>
+    <text class="s" x="40" y="440">Household income. Amazon Future Engineer/Gallup Student Study, June 2021, 4,116 students in grades 5–12 (Marken and Crabtree)</text>
+  </svg>
+  <div class="card" style="--k:.95"><h3>Where the course exists</h3>
+    <div class="lg"><span><i style="background:#1f8a9a"></i>Low-poverty schools</span><span><i style="background:#d9691c"></i>High-poverty schools</span></div>
+    <div class="b"><span>Physics</span><i style="--v:90"></i><b>90%</b></div><div class="b hi"><span></span><i style="--v:43"></i><b>43%</b></div>
+    <div class="b"><span>AP Calculus BC</span><i style="--v:72"></i><b>72%</b></div><div class="b hi"><span></span><i style="--v:30"></i><b>30%</b></div>
+    <div class="b"><span>Any CS class</span><i style="--v:62"></i><b>62%</b></div><div class="b hi"><span></span><i style="--v:26"></i><b>26%</b></div>
+    <div class="b"><span>AP CS</span><i style="--v:37"></i><b>37%</b></div><div class="b hi"><span></span><i style="--v:8"></i><b>8%</b></div>
+    <div class="cite">Course availability, not enrollment. Change the Equation’s 2015 national data, as reported by Macklin. High-poverty: 75% or more of students qualify for subsidized lunch.</div></div>
+  <div class="box"><p class="who"></p><p>According to a survey conducted by Amazon and Gallup, there is no significant differences in interest in learning computer science across household income levels. 59% for students from households earning $48,000 or below and 64% for those earning $90,000 and up. But the percentage of students who have taken a CS class at school changes with income. 37% for low-income and 53% for high-income (Marken and Crabtree). Part of the reason is supply: 62% of low-poverty high schools offer CS classes, but only 26% of high-poverty schools do (Macklin). Low-income students make up 53% of student body but only 38% of them are foundational CS classes (Klein).</p></div>
+</section>
+
+<!-- 6 TWO TEACHERS -->
+<section class="scene" aria-label="Two teachers, same project">
+  <svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMinYMid meet" style="background:linear-gradient(90deg,#e3cfa8 50%,#1b2442 50%) bottom/100% 18.9% no-repeat,linear-gradient(90deg,#f8efe0 50%,#26335a 50%)" role="img" aria-label="Left: Yoon’s teacher beside an open kit, a checked parts list and a teacher guide. Right: Nina’s teacher at night at 11:40 PM with a parts-list spreadsheet and loose parts.">
+    <rect width="400" height="450" fill="#f8efe0"/><rect x="400" width="400" height="450" fill="#26335a"/>
+    <rect y="365" width="400" height="85" fill="#e3cfa8"/><rect x="400" y="365" width="400" height="85" fill="#1b2442"/><rect x="397" width="6" height="450" fill="#16273b"/>
+    <text class="t" x="24" y="38">Yoon’s teacher</text>
+    <rect x="40" y="70" width="120" height="150" rx="6" fill="#fbfeff" stroke="#16273b" stroke-width="3"/><text class="t" x="52" y="96" style="font-size:13px">Parts list</text>
+    <g stroke="#b9d6dc" stroke-width="5"><path d="M84 120H146M84 148H146M84 176H136M84 204H142"/></g>
+    <g stroke="#1f8a9a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M54 120l5 5 10-12M54 148l5 5 10-12M54 176l5 5 10-12M54 204l5 5 10-12"/></g>
+    <rect x="185" y="110" width="80" height="100" rx="4" fill="#7a5ac8"/><text class="t w" x="196" y="154" style="font-size:12px">Teacher</text><text class="t w" x="196" y="172" style="font-size:12px">guide</text>
+    <rect x="40" y="318" width="250" height="14" fill="#8a5a33"/><rect x="52" y="332" width="10" height="36" fill="#8a5a33"/><rect x="268" y="332" width="10" height="36" fill="#8a5a33"/>
+    <use href="#girl" class="yoon" x="234" y="262" width="46" height="100"/>
+    <path d="M70 284 90 262H200L220 284z" fill="#b98a4c" stroke="#16273b" stroke-width="3"/>
+    <rect x="70" y="284" width="150" height="34" fill="#fbfeff" stroke="#16273b" stroke-width="3"/><path d="M110 284V318M160 284V318" stroke="#b9d6dc" stroke-width="3"/>
+    <rect x="78" y="292" width="26" height="18" rx="2" fill="#2e8b57"/><circle cx="135" cy="301" r="8" fill="#1f8a9a"/><rect x="170" y="294" width="40" height="14" rx="4" fill="#d9691c"/>
+    <use href="#girl" class="tch2" x="300" y="199" width="80" height="170"/>
+    <text class="t w" x="424" y="38">Nina’s teacher</text>
+    <circle cx="500" cy="120" r="40" fill="#fbfeff" stroke="#f2c14e" stroke-width="5"/>
+    <path d="M500 120V96" stroke="#16273b" stroke-width="4" stroke-linecap="round" transform="rotate(-20 500 120)"/><path d="M500 120V90" stroke="#1f8a9a" stroke-width="3" stroke-linecap="round" transform="rotate(240 500 120)"/>
+    <text class="t w" x="466" y="186" style="font-size:13px">11:40 PM</text>
+    <rect x="500" y="318" width="270" height="14" fill="#8a5a33"/><rect x="512" y="332" width="10" height="36" fill="#8a5a33"/><rect x="748" y="332" width="10" height="36" fill="#8a5a33"/>
+    <rect x="560" y="244" width="130" height="64" rx="5" fill="#16273b"/><rect x="567" y="251" width="116" height="50" fill="#9fe3ee"/><rect x="567" y="251" width="116" height="12" fill="#1f8a9a"/>
+    <path d="M567 275H683M567 288H683M606 263V301M645 263V301" stroke="#1f8a9a" stroke-width="1.5"/><text class="t w" x="572" y="261" style="font-size:9px">BOM</text>
+    <rect x="548" y="308" width="154" height="5" fill="#8896a3"/>
+    <rect x="712" y="302" width="34" height="16" fill="#2e8b57"/><circle cx="756" cy="310" r="7" fill="#f2c14e"/><path d="M714 296q20-22 44-2" fill="none" stroke="#d9691c" stroke-width="3"/>
+    <use href="#girl" class="tch" x="436" y="190" width="84" height="180"/>
+  </svg>
+  <div class="card" style="--k:1.9"><h3>Support for CS teachers</h3>
+    <div class="b hi"><span>No CS colleague</span><i style="--v:50"></i><b>50%</b></div>
+    <div class="b"><span>One CS colleague</span><i style="--v:24"></i><b>24%</b></div>
+    <div class="b"><span>Sustained coaching</span><i style="--v:39"></i><b>39%</b></div>
+    <div class="cite">Share of CS teachers surveyed, CSTA, 2025 CS Teacher Landscape (Twarek et al.)</div></div>
+  <div class="box"><p class="who"></p><p>Project: a robot with sensors. Yoon’s teacher opens a tested kit with a teacher guide. Nina’s teacher spends her night sourcing parts. At an IEEE conference I attended, a high school teacher shared that it is hard for teachers to come up with the bill of materials and assemble the kits themselves. Doing that alone could include sourcing, testing, debugging and lesson prep. In my college, we have many IEEE student officers volunteering, but a high school teacher may not have the same support. Half of CS teachers surveyed have no other CS colleague at their school, and only 39% have access to sustained coaching (Twarek et al.).</p></div>
+</section>
+
+<!-- 7 THE GODMOTHER -->
+<section class="scene" aria-label="Eleven fifty-eight: the donated crate">
+  <svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" style="background:linear-gradient(#26335a 83.3%,#1b2442 83.3%)" role="img" aria-label="A fairy godmother with a wand beside a donated crate of loose boards, sensors and wires at two minutes to midnight. A speech bubble says: No course. No tested parts list.">
+    <rect width="800" height="450" fill="#26335a"/><rect y="375" width="800" height="75" fill="#1b2442"/>
+    <circle cx="110" cy="110" r="64" fill="#fbfeff" stroke="#f2c14e" stroke-width="6"/><path d="M110 110V66" stroke="#16273b" stroke-width="5" stroke-linecap="round" transform="rotate(-1 110 110)"/><path d="M110 110V56" stroke="#1f8a9a" stroke-width="3" stroke-linecap="round" transform="rotate(-12 110 110)"/>
+    <text class="t w" x="72" y="204">11:58 PM</text>
+    <use href="#godm" class="gm" x="330" y="165" width="124" height="220"/>
+    <rect x="332" y="124" width="120" height="28" rx="14" fill="#f2c14e" stroke="#16273b" stroke-width="2"/><text class="t" x="392" y="143" text-anchor="middle" style="font-size:13px">A tech company</text>
+    <use href="#girl" class="nina" x="200" y="245" width="70" height="150"/>
+    <g fill="#f2c14e"><circle cx="470" cy="150" r="5"/><circle cx="500" cy="190" r="4"/><circle cx="450" cy="215" r="3"/><circle cx="545" cy="140" r="3"/></g>
+    <rect x="535" y="262" width="42" height="28" fill="#2e8b57"/><rect x="585" y="254" width="32" height="36" fill="#1f8a9a"/><circle cx="640" cy="272" r="13" fill="#f2c14e"/><path d="M548 262q22-34 52-8t46 8" fill="none" stroke="#d9691c" stroke-width="4"/>
+    <rect x="520" y="290" width="170" height="85" fill="#c79a5a" stroke="#8a5a33" stroke-width="4"/><path d="M520 290 500 262h26zM690 290 710 262h-26z" fill="#b98a4c" stroke="#8a5a33" stroke-width="3"/><text class="t" x="540" y="340" style="font-size:15px">DONATED</text>
+    <rect x="585" y="120" width="195" height="76" rx="14" fill="#fbfeff"/><text class="t" x="600" y="150" style="font-size:14px">No course.</text><text class="t" x="600" y="172" style="font-size:14px">No tested parts list.</text>
+  </svg>
+  <div class="box"><p class="who"></p><p>At 11:58 a godmother appears. She is a tech company, and she means well: a generous donation program. A set of boards, sensors and wires lands in Nina’s classroom. That is level one, a material donation. For two minutes it looks like the answer. But it comes with no course built around it, no tested parts list and no one to seek help from when something doesn’t work. Many of Nina's friends don't even recognize the parts.</p></div>
+</section>
+
+<!-- 8 MIDNIGHT -->
+<section class="scene" aria-label="Midnight: the pumpkin">
+  <svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" style="background:linear-gradient(#1d2748 83.3%,#161f3c 83.3%)" role="img" aria-label="At midnight the crate fades to a dashed outline and a pumpkin sits on the ground while Nina walks away">
+    <rect width="800" height="450" fill="#1d2748"/><rect y="375" width="800" height="75" fill="#161f3c"/>
+    <circle cx="110" cy="110" r="64" fill="#fbfeff" stroke="#d9691c" stroke-width="6"/><path d="M110 110V66" stroke="#16273b" stroke-width="5" stroke-linecap="round"/><path d="M110 110V56" stroke="#1f8a9a" stroke-width="3" stroke-linecap="round"/>
+    <text class="t w" x="70" y="204">12:00 AM</text>
+    <use href="#godm" class="gm" x="330" y="165" width="124" height="220" opacity=".2"/>
+    <rect x="470" y="36" width="310" height="56" rx="12" fill="#fbfeff"/><text class="t" x="486" y="60" style="font-size:12px">Meanwhile, at Yoon’s school:</text><text class="t" x="486" y="80" style="font-size:10px">week 12, everyone has built a working robot under guidance.</text>
+    <rect x="570" y="290" width="170" height="85" fill="none" stroke="#8896a3" stroke-width="3" stroke-dasharray="7 6"/><text class="t w" x="570" y="276" style="font-size:13px">Unopened. Unmatched. Untaught.</text>
+    <ellipse cx="480" cy="380" rx="46" ry="34" fill="#d9691c"/><ellipse cx="458" cy="380" rx="22" ry="34" fill="#c25a14"/><rect x="476" y="340" width="8" height="14" rx="3" fill="#16273b"/>
+    <use href="#girl" class="nina" x="170" y="250" width="66" height="142"/>
+  </svg>
+  <div class="box"><p class="who"></p><p>At midnight the donation just becomes a pumpkin. Nobody has time or resources to match the parts to a course. Nobody did anything wrong. It just the donation wasn’t designed to be taught from. Meanwhile, Yoon’s team, with the same interest, and an experienced teacher who has plenty of industry connections, is testing a robot that can pick up tofu using chopsticks.</p></div>
+</section>
+
+<!-- 9 TWO FUTURES -->
+<section class="scene" aria-label="Two roads">
+  <svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMinYMid meet" style="background:linear-gradient(#f4d9a8 60%,#9db98f 60%)" role="img" aria-label="A fork in the road at dusk: the left road, a company that stays, leads to a tower labeled college and career. The right road, donate and disappear, leads to a closed gate">
+    <rect width="800" height="450" fill="#f4d9a8"/><path d="M0 300Q200 240 400 290T800 270V450H0z" fill="#9db98f"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M400 460V335Q400 300 350 282L225 240M400 335Q400 300 450 288L605 258" stroke="#e8f5f7" stroke-width="46"/><path d="M400 460V335Q400 300 350 282L225 240M400 335Q400 300 450 288L605 258" stroke="#cdd8dc" stroke-width="3" stroke-dasharray="12 10"/></g>
+    <rect x="80" y="90" width="120" height="150" fill="#1f8a9a"/><path d="M70 90 140 40 210 90z" fill="#16273b"/><rect x="125" y="190" width="30" height="50" fill="#f2c14e"/>
+    <g stroke="#6b5a45" stroke-width="5"><path d="M600 200v70M630 200v70M660 200v70M690 200v70M590 215h110M590 250h110"/></g>
+    <text class="t" x="70" y="30">college and career</text><text class="t" x="215" y="215">a company that stays</text><text class="t" x="545" y="190">donate and disappear</text>
+    <use href="#girl" class="nina" x="370" y="285" width="60" height="130"/>
+  </svg>
+  <div class="card"><h3>About 8% higher pay at age 24</h3><p>Maryland students whose high schools offered computer science earned about 8% more at 24, with larger gains for low-income, Black and female students.</p><div class="cite">Liu, Conrad and Blazar, IZA discussion paper, 2024</div></div>
+  <div class="box"><p class="who"></p><p>Imagine Nina has two paths to choose from, and both start with a donation. In one, the company moves on and Nina’s school keeps a pumpkin. In the other, it stays. How much can that matter? Economists tracking Maryland students found that attending a school that offers computer science raised earnings at age 24 by about 8%, with larger gains for students who were low-income, Black or female (Liu et al.). Success is not about the quantity of donations, but about the quality of the support and opportunities provided. So, sponsor beyond just material donations. You can change so many people's lives and even help with the overall progress of the society by just starting a program that your team are already capable of running.</p></div>
+</section>
+
+<!-- 10 A GOOD SPONSOR -->
+<section class="scene" aria-label="What a good sponsor looks like">
+  <svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMinYMid meet" role="img" aria-label="A micro:bit in the center with four connected pieces: one million devices to UK Year 7 students, 29 expert partners, free teacher content, and a foundation to keep it going">
+    <rect x="190" y="14" width="420" height="30" rx="15" fill="#f2c14e" stroke="#16273b" stroke-width="2"/><text class="t" x="400" y="34" text-anchor="middle" style="font-size:13px">Hardware + content + partners + a long-term home</text>
+    <g stroke="#1f8a9a" stroke-width="4" stroke-dasharray="8 6" fill="none"><path d="M360 192 300 128M440 192 500 128M360 252 300 322M440 252 500 322"/></g>
+    <g fill="#fbfeff" stroke="#16273b" stroke-width="3"><rect x="60" y="72" width="240" height="68" rx="10"/><rect x="500" y="72" width="240" height="68" rx="10"/><rect x="60" y="310" width="240" height="68" rx="10"/><rect x="500" y="310" width="240" height="68" rx="10"/></g>
+    <g class="t" style="font-size:15px"><text x="76" y="100">1 million devices</text><text x="516" y="100">29 expert partners</text><text x="76" y="338">Free teacher content</text><text x="516" y="338">A foundation to keep it going</text></g>
+    <g class="s"><text x="76" y="122">to UK Year 7, from early 2016</text><text x="516" y="122">each adding resources and expertise</text><text x="76" y="360">for teachers</text><text x="516" y="360">set up in October 2016</text></g>
+    <rect x="330" y="190" width="140" height="64" rx="10" fill="#1f8a9a" stroke="#16273b" stroke-width="3"/>
+    <g fill="#fbfeff"><rect x="357" y="200" width="8" height="8"/><rect x="371" y="200" width="8" height="8"/><rect x="385" y="200" width="8" height="8"/><rect x="399" y="200" width="8" height="8"/><rect x="413" y="200" width="8" height="8"/><rect x="371" y="214" width="8" height="8"/><rect x="399" y="214" width="8" height="8"/><rect x="385" y="228" width="8" height="8"/></g>
+    <circle cx="348" cy="238" r="6" fill="#fbfeff"/><circle cx="452" cy="238" r="6" fill="#fbfeff"/>
+    <text class="t w" x="400" y="250" text-anchor="middle" style="font-size:12px">micro:bit</text>
+  </svg>
+  <div class="card wide"><h3>What the foundation says it does</h3><p>“We work collaboratively to provide teacher content, products, partnerships and research.”</p><div class="cite">(Micro:bit Educational Foundation, “About Us Overview”)</div></div>
+  <div class="box"><p class="who"></p><p>The BBC micro:bit shows what the whole package can look like. It grew out of the BBC’s Make It Digital initiative, 29 expert partners each contributed resources and expertise, and from early 2016 one million micro:bits were distributed to Year 7 students across the UK (Micro:bit Educational Foundation, “Meet the Team”). A foundation was set up in October 2016 to keep going after the giveaway. This is a real example of level three sponsorship. Partnering with government and educational institutions is always an option. This will help splitting the work of your team and make your program more sustainable and effective. It can bring many more benefits to you and the community as a whole.</p></div>
+</section>
+
+<!-- 11 THE KIT -->
+<section class="scene" aria-label="The designed kit">
+  <svg class="bg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="An open kit box with parts in compartments, a finished parts list with checkmarks, and a row of six course projects, with a teacher and Nina beside the box">
+    <rect width="800" height="450" fill="#e4f4f7"/><rect y="380" width="800" height="70" fill="#cfe3e8"/>
+    <rect x="50" y="80" width="150" height="190" rx="6" fill="#fbfeff" stroke="#16273b" stroke-width="3"/><text class="t" x="66" y="108" style="font-size:14px">Parts list</text>
+    <g stroke="#b9d6dc" stroke-width="5"><path d="M98 132H180M98 162H180M98 192H168M98 222H176"/></g>
+    <g stroke="#1f8a9a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M68 132l6 6 12-14M68 162l6 6 12-14M68 192l6 6 12-14M68 222l6 6 12-14"/></g>
+    <text class="t" x="66" y="256" style="font-size:12px">Tested together</text>
+    <text class="t" x="240" y="62" style="font-size:14px">Open course series</text><path d="M290 112H730" stroke="#1f8a9a" stroke-width="3" stroke-dasharray="8 6"/>
+    <g fill="#fbfeff" stroke="#16273b" stroke-width="3"><rect x="240" y="80" width="80" height="64" rx="8"/><rect x="330" y="80" width="80" height="64" rx="8"/><rect x="420" y="80" width="80" height="64" rx="8"/><rect x="510" y="80" width="80" height="64" rx="8"/><rect x="600" y="80" width="80" height="64" rx="8"/><rect x="690" y="80" width="80" height="64" rx="8"/></g>
+    <g class="t" style="font-size:13px"><text x="252" y="118">Blink</text><text x="340" y="118">Sense</text><text x="436" y="118">Move</text><text x="516" y="118">Connect</text><text x="616" y="118">Build</text><text x="704" y="118">Share</text></g>
+    <path d="M240 250 262 196H488L510 250z" fill="#b98a4c" stroke="#16273b" stroke-width="3"/><text class="t" x="352" y="232" style="font-size:18px">KIT</text>
+    <rect x="230" y="250" width="290" height="130" fill="#fbfeff" stroke="#16273b" stroke-width="4"/><path d="M327 250V380M424 250V380M230 315H520" stroke="#b9d6dc" stroke-width="3"/>
+    <rect x="244" y="262" width="70" height="40" rx="3" fill="#2e8b57"/><rect x="262" y="272" width="22" height="20" fill="#16273b"/>
+    <circle cx="375" cy="282" r="18" fill="#1f8a9a"/><circle cx="375" cy="282" r="7" fill="#fbfeff"/>
+    <rect x="440" y="266" width="64" height="30" rx="6" fill="#d9691c"/><rect x="504" y="276" width="10" height="10" fill="#16273b"/>
+    <rect x="244" y="330" width="64" height="34" rx="4" fill="#f2c14e"/><rect x="308" y="342" width="6" height="10" fill="#16273b"/>
+    <path d="M345 345q20-20 40 0t40 0" fill="none" stroke="#16273b" stroke-width="4"/>
+    <rect x="440" y="326" width="64" height="44" fill="#7a5ac8"/><text class="t w" x="448" y="353" style="font-size:12px">Guide</text>
+    <use href="#girl" class="tch" x="545" y="210" width="86" height="186"/><use href="#girl" class="nina" x="640" y="250" width="66" height="142"/>
+  </svg>
+  <div class="box"><p class="who"></p><p>Now the crate arrives as a designed kit. Pretested and preprogrammed classroom-ready parts, six projects that build on each other, a series of open courses and teacher's guides, and support from people who made them. Each piece answers something that went wrong at Nina’s school.</p>
+    <div class="three"><p><b>No parts list?</b> A tested bill of materials, so the teacher don't have to create one.</p><p><b>No course?</b> Six projects anyone can teach from page one.</p><p><b>No one to call?</b> Teacher training sessions and a support line.</p></div></div>
+</section>
+
+<!-- 12 WHY YOU -->
+<section class="scene" aria-label="Why this matters to companies">
+  <svg class="bg" viewBox="0 10 800 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The loop from the opening, now running earlier, as a ring of five connected steps">
+    <rect width="800" height="450" fill="#e4f4f7"/>
+    <circle cx="400" cy="170" r="110" fill="none" stroke="#1f8a9a" stroke-width="8"/>
+    <g fill="#fbfeff" stroke="#1f8a9a" stroke-width="5"><circle cx="400" cy="60" r="26"/><circle cx="505" cy="136" r="26"/><circle cx="465" cy="260" r="26"/><circle cx="335" cy="260" r="26"/><circle cx="295" cy="136" r="26"/></g>
+    <g class="t" text-anchor="middle"><text x="400" y="66">14</text><text x="505" y="142">18</text><text x="465" y="266">21</text><text x="335" y="266">25</text><text x="295" y="142">30</text></g>
+    <g id="again" role="button" tabindex="0" aria-label="Back to the beginning of the story" style="cursor:pointer">
+      <rect x="318" y="138" width="164" height="76" rx="12" fill="transparent"/>
+      <g class="t" text-anchor="middle"><text x="400" y="164" style="font-size:17px">the same loop</text><text x="400" y="186" style="font-size:17px">started earlier</text><text x="400" y="207" style="font-size:12px;fill:#1f6f7d;text-decoration:underline">↺ back to the beginning</text></g>
+    </g>
+  </svg>
+  <div class="box"><p class="who"></p><p>Nothing about this is charity. It is the loop from the beginning, run earlier and for more people. The student who builds on your dev kit at 14, interns with you at 18, joins at 22 and recommends you at 30. None of these would be possible without your involvement. Your investment brings back more than you give.</p>
+    <div class="three"><p><b>Talent.</b> A pipeline wider than the same few zip codes.</p><p><b>Markets.</b> Kits designed with the teachers and students who will use them.</p><p><b>Reputation.</b> Remembered for staying, not for a banner.</p></div></div>
+</section>
+
+<!-- 13 CALL TO ACTION -->
+<section class="scene" aria-label="Call to action">
+  <svg class="bg" viewBox="0 10 800 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A triangle linking a school, a government building and a tech company, with Nina and the godmother working in the middle">
+    <rect width="800" height="450" fill="#e4f4f7"/>
+    <path d="M400 55 190 235H610Z" fill="none" stroke="#1f8a9a" stroke-width="5" stroke-dasharray="10 8"/>
+    <rect x="365" y="25" width="70" height="55" fill="#16273b"/><rect x="378" y="38" width="44" height="28" fill="#9fe3ee"/><text class="t" x="448" y="64" style="font-size:20px">Your team</text>
+    <path d="M130 220 190 185 250 220z" fill="#16273b"/><rect x="145" y="220" width="90" height="50" fill="#1f8a9a"/><text class="t" x="150" y="292">Schools</text>
+    <path d="M550 215 610 180 670 215z" fill="#16273b"/><g fill="#7a5ac8"><rect x="560" y="218" width="12" height="50"/><rect x="584" y="218" width="12" height="50"/><rect x="608" y="218" width="12" height="50"/><rect x="632" y="218" width="12" height="50"/></g><text class="t" x="545" y="292">Government</text>
+    <use href="#girl" class="nina" x="345" y="145" width="58" height="126"/><use href="#godm" class="gm" x="405" y="125" width="76" height="136"/>
+  </svg>
+  <div class="box"><p class="who">The ask</p><p><b>You are the fairy godmother.</b> You already have the engineers, the parts and the reach. Nina’s school does not need more magic. It needs a design, and you choose which ending she gets. <b>Stay past midnight.</b></p> 
+    <div class="three"><p><b>Design with teachers.</b> A dev kit for an open course series: a tested bill of materials, six projects and a teacher guide.</p><p><b>Make it reachable.</b> Donate where you can, discount where you can’t, fund scholarships, and sell through district and government programs.</p><p><b>Stay and publish.</b> Replacement parts, teacher training, and what changed for students.</p></div>
+    <p class="cite" style="margin-top:.6rem">Sources for every figure are on the <a href="https://docs.google.com/document/d/1Lf2jiAmK316dRP9HtPaS2IXW0wFIjtITiiMY3qAsy8o/edit?usp=sharing">Works Cited and Works Consulted</a> pages. © 2026 Jiarui Tang</p></div>
+</section>
+
+</main>
+
+<nav class="bar" aria-label="Story navigation">
+  <button id="back">Back</button><div class="prog" aria-hidden="true"><div id="prog"></div></div><a class="srclink" href="https://docs.google.com/document/d/1Lf2jiAmK316dRP9HtPaS2IXW0wFIjtITiiMY3qAsy8o/edit?usp=sharing">Sources</a><span class="ui" id="count" aria-live="polite"></span><button id="next">Next</button>
+</nav>
+
+<script>
+const $=s=>document.querySelector(s), S=[...document.querySelectorAll(".scene")];
+let i=0;
+function go(n){
+  i=Math.max(0,Math.min(S.length-1,n));
+  S.forEach((s,k)=>s.classList.toggle("active",k===i));
+  $("#count").textContent=(i+1)+" / "+S.length;
+  $("#prog").style.width=(i+1)/S.length*100+"%";
+  $("#back").disabled=i===0; $("#next").disabled=i===S.length-1;
+  try{history.replaceState(null,"","#"+(i+1))}catch(e){}
+  const sc=S[i].querySelector(".box,.pan"); if(sc) sc.scrollTop=0;
+}
+$("#next").onclick=()=>go(i+1); $("#back").onclick=()=>go(i-1); $("#begin").onclick=()=>go(1);
+addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  const press=!["BUTTON","A"].includes(e.target.tagName);
+  if(["ArrowRight","PageDown"].includes(e.key)||(e.key===" "&&press)){go(i+1);e.preventDefault()}
+  if(["ArrowLeft","PageUp"].includes(e.key)){go(i-1);e.preventDefault()}
+});
+
+/* Hook: the only interactive scene */
+const stops=[
+ ["14","A sponsor funds the school’s robotics team, and one of its engineers comes to mentor."],
+ ["18","The sponsor hosts a visit. You get a name and a conversation."],
+ ["21","At the career fair, you already know their people."],
+ ["25","You work there. Now you are the one who recruits."],
+ ["30","You buy, recommend and hire from the company that was there first."]];
+let kid="A";
+function hook(){
+  const v=+$("#age").value, reach=kid==="A"?5:0, on=k=>k<reach&&k<=v;
+  $("#chain").innerHTML=stops.map((s,k)=>(k?`<div class="link ${on(k)?"":"off"}"></div>`:"")+`<div class="node ${on(k)?"on":"off"}">${s[0]}</div>`).join("");
+  $("#agelabel").textContent="Age "+stops[v][0];
+  $("#hookmsg").textContent=kid==="A"?stops[v][1]:(v===0?"Nobody comes to fund or mentor a team here, so there is nothing to notice.":"No sponsor means no mentor, no visit and no name on a career-fair list. The loop never reaches this student.");
+  $("#kidA").setAttribute("aria-pressed",kid==="A"); $("#kidB").setAttribute("aria-pressed",kid==="B");
+}
+$("#age").oninput=hook; $("#kidA").onclick=()=>{kid="A";hook()}; $("#kidB").onclick=()=>{kid="B";hook()};
+hook();
+go((parseInt(location.hash.slice(1))||1)-1);
+
+{const ag=$("#again");ag.onclick=()=>go(0);ag.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();go(0)}})}
+</script>
+</body>
+</html>
